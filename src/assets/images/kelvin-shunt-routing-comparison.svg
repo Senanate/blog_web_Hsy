@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .title-good { fill: #047857; font: 700 17px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .title-bad { fill: #b91c1c; font: 700 17px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .sub { fill: #475569; font: 500 12.5px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .lbl { fill: #1e293b; font: 600 12.5px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .lbl-sm { fill: #334155; font: 500 11.5px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { fill: #0f172a; font: 700 12px 'Consolas', 'JetBrains Mono', monospace; }
+      .mono-sm { fill: #334155; font: 600 11px 'Consolas', 'JetBrains Mono', monospace; }
+      .formula-good { fill: #065f46; font: 700 13.5px 'Consolas', 'JetBrains Mono', monospace; }
+      .formula-bad { fill: #991b1b; font: 700 13.5px 'Consolas', 'JetBrains Mono', monospace; }
+      .force-trace { fill: #ef4444; fill-opacity: 0.22; stroke: #dc2626; stroke-width: 1.8; }
+      .pad { fill: #f59e0b; fill-opacity: 0.35; stroke: #b45309; stroke-width: 1.6; }
+      .res-body { fill: #1e293b; stroke: #0f172a; stroke-width: 1.5; }
+      .ic-body { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+      .ic-pin { fill: #cbd5e1; stroke: #475569; stroke-width: 1.2; }
+      .sense-line { fill: none; stroke: #0284c7; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .bad-shared { fill: none; stroke: #dc2626; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+      .bad-highlight { fill: none; stroke: #f97316; stroke-width: 2.2; stroke-dasharray: 5 4; }
+      .arrow-force { fill: none; stroke: #dc2626; stroke-width: 2; marker-end: url(#arr-red); }
+      .arrow-sense { fill: none; stroke: #0284c7; stroke-width: 1.6; marker-end: url(#arr-blue); }
+      .box-good { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1.2; rx: 8; }
+      .box-bad { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.2; rx: 8; }
+      .via-outer { fill: #f59e0b; stroke: #92400e; stroke-width: 1.4; }
+      .via-inner { fill: #ffffff; stroke: #92400e; stroke-width: 1; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="470" class="bg"/>
+
+  <!-- Left Panel: Standard Kelvin 4-Wire Layout (DO) -->
+  <rect x="18" y="16" width="454" height="438" class="panel"/>
+  <text x="245" y="46" text-anchor="middle" class="title-good">✓ 标准开尔文四线走线（推荐 / DO）</text>
+  <text x="245" y="66" text-anchor="middle" class="sub">功率路径（Force）与电压采样路径（Sense）物理分离</text>
+
+  <!-- Force Traces (Left & Right outer edges) -->
+  <rect x="44" y="114" width="112" height="36" class="force-trace"/>
+  <rect x="334" y="114" width="112" height="36" class="force-trace"/>
+  <text x="95" y="106" text-anchor="middle" class="lbl-sm" fill="#b91c1c">主电流输入 (Force+)</text>
+  <text x="394" y="106" text-anchor="middle" class="lbl-sm" fill="#b91c1c">主电流输出 (Force−)</text>
+
+  <!-- Force current arrows -->
+  <line x1="56" y1="132" x2="146" y2="132" class="arrow-force"/>
+  <line x1="344" y1="132" x2="434" y2="132" class="arrow-force"/>
+
+  <!-- Shunt Pads & Resistor Body -->
+  <rect x="156" y="104" width="52" height="56" rx="3" class="pad"/>
+  <rect x="282" y="104" width="52" height="56" rx="3" class="pad"/>
+  <rect x="196" y="112" width="98" height="40" rx="4" class="res-body"/>
+  <text x="245" y="129" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">R_shunt</text>
+  <text x="245" y="145" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">10 mΩ</text>
+
+  <!-- Inner-edge tap dots -->
+  <circle cx="206" cy="156" r="3.5" fill="#0284c7"/>
+  <circle cx="284" cy="156" r="3.5" fill="#0284c7"/>
+
+  <!-- Kelvin Sense Traces (inner facing edges, tight parallel differential pair) -->
+  <polyline points="206,156 206,186 232,186 232,248" class="sense-line"/>
+  <polyline points="284,156 284,186 258,186 258,248" class="sense-line"/>
+
+  <!-- Annotations for inner tap and differential pair -->
+  <text x="116" y="182" text-anchor="middle" class="lbl-sm" fill="#0369a1">焊盘内侧引出</text>
+  <text x="116" y="198" text-anchor="middle" class="lbl-sm" fill="#0369a1">无大电流流过</text>
+  <line x1="162" y1="184" x2="197" y2="160" class="arrow-sense"/>
+
+  <text x="366" y="216" text-anchor="middle" class="lbl-sm" fill="#0369a1">紧耦合等长差分线</text>
+  <text x="366" y="232" text-anchor="middle" class="lbl-sm" fill="#0369a1">减小磁通干扰环路</text>
+  <line x1="305" y1="220" x2="266" y2="220" class="arrow-sense"/>
+
+  <!-- Current Sense Amplifier IC (Left) -->
+  <rect x="184" y="256" width="122" height="72" rx="6" class="ic-body"/>
+  <rect x="224" y="246" width="16" height="10" class="ic-pin"/>
+  <rect x="250" y="246" width="16" height="10" class="ic-pin"/>
+  <text x="232" y="272" text-anchor="middle" class="mono-sm">IN+</text>
+  <text x="258" y="272" text-anchor="middle" class="mono-sm">IN−</text>
+  <text x="245" y="296" text-anchor="middle" class="lbl">电流检测运放</text>
+  <text x="245" y="314" text-anchor="middle" class="mono-sm">Gain = 50 V/V</text>
+
+  <!-- Equivalent formula box (Good) -->
+  <rect x="38" y="350" width="414" height="86" class="box-good"/>
+  <text x="245" y="376" text-anchor="middle" class="formula-good">V_sense = I_phase × R_shunt</text>
+  <text x="245" y="400" text-anchor="middle" class="lbl-sm" fill="#065f46">• 铜皮电阻与焊锡压降位于外侧，不进入运放采样环路</text>
+  <text x="245" y="421" text-anchor="middle" class="lbl-sm" fill="#065f46">• 两相布线完全对称，增益与温漂特性一致</text>
+
+
+  <!-- Right Panel: Bad Non-Kelvin Layout (DON'T - mirrors user's W phase bug) -->
+  <rect x="488" y="16" width="454" height="438" class="panel"/>
+  <text x="715" y="46" text-anchor="middle" class="title-bad">✗ 错误走线：大电流串入采样引脚（DON'T）</text>
+  <text x="715" y="66" text-anchor="middle" class="sub">对应图 2 中 W 相 W_P 走线：主电流先经运放引脚再进焊盘</text>
+
+  <!-- Right side normal motor output (W) -->
+  <rect x="804" y="114" width="112" height="36" class="force-trace"/>
+  <text x="862" y="106" text-anchor="middle" class="lbl-sm" fill="#b91c1c">去往电机端子 (W)</text>
+  <line x1="814" y1="132" x2="904" y2="132" class="arrow-force"/>
+
+  <!-- Shunt Pads & Resistor Body (Right) -->
+  <rect x="626" y="104" width="48" height="56" rx="3" class="pad"/>
+  <rect x="756" y="104" width="48" height="56" rx="3" class="pad"/>
+  <rect x="664" y="110" width="102" height="44" rx="4" class="res-body"/>
+  <text x="715" y="129" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">R_shunt</text>
+  <text x="715" y="146" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">10 mΩ</text>
+
+  <!-- Via from bottom layer W_P feeding directly into IC IN+ pin first! -->
+  <circle cx="556" cy="240" r="11" class="via-outer"/>
+  <circle cx="556" cy="240" r="5" class="via-inner"/>
+  <text x="556" y="268" text-anchor="middle" class="lbl-sm" fill="#b91c1c">桥臂来线过孔</text>
+  <text x="556" y="284" text-anchor="middle" class="mono-sm" fill="#b91c1c">(W_P 主电流)</text>
+
+  <!-- Heavy current path going VIA -> IC Pin IN+ -> Shunt Pad 2! -->
+  <polyline points="567,240 698,240 698,248" class="bad-shared"/>
+  <polyline points="698,248 698,200 644,200 644,158" class="bad-shared"/>
+
+  <!-- Highlight box around the parasitic trace between IN+ and Pad 2 -->
+  <rect x="624" y="160" width="88" height="60" rx="6" class="bad-highlight"/>
+  <text x="552" y="142" text-anchor="middle" class="lbl-sm" fill="#c2410c">此段铜皮承载全额</text>
+  <text x="552" y="158" text-anchor="middle" class="lbl-sm" fill="#c2410c">相电流 I_W，引入</text>
+  <text x="552" y="174" text-anchor="middle" class="mono-sm" fill="#c2410c">R_trace + R_solder</text>
+  <text x="552" y="190" text-anchor="middle" class="lbl-sm" fill="#c2410c">(约 2~3 mΩ)</text>
+  <line x1="600" y1="184" x2="634" y2="192" class="arrow-force"/>
+
+  <!-- Arrow showing current flowing up from IN+ into Pad 2 -->
+  <line x1="585" y1="229" x2="674" y2="229" class="arrow-force"/>
+  <line x1="654" y1="190" x2="654" y2="164" class="arrow-force"/>
+
+  <!-- Right side sense trace (normal tap on W side) -->
+  <circle cx="770" cy="158" r="3.5" fill="#0284c7"/>
+  <polyline points="770,158 770,200 728,200 728,248" class="sense-line"/>
+  <text x="844" y="205" text-anchor="middle" class="lbl-sm" fill="#0369a1">此侧为独立细线</text>
+  <text x="844" y="221" text-anchor="middle" class="lbl-sm" fill="#0369a1">未串联大电流</text>
+
+  <!-- Current Sense Amplifier IC (Right) -->
+  <rect x="654" y="256" width="122" height="72" rx="6" class="ic-body"/>
+  <rect x="690" y="246" width="16" height="10" fill="#fecaca" stroke="#b91c1c" stroke-width="1.4"/>
+  <rect x="720" y="246" width="16" height="10" class="ic-pin"/>
+  <text x="698" y="272" text-anchor="middle" class="mono-sm" fill="#991b1b">IN+</text>
+  <text x="728" y="272" text-anchor="middle" class="mono-sm">IN−</text>
+  <text x="715" y="296" text-anchor="middle" class="lbl">电流检测运放</text>
+  <text x="715" y="314" text-anchor="middle" class="mono-sm">Gain = 50 V/V</text>
+
+  <!-- Equivalent formula box (Bad) -->
+  <rect x="508" y="350" width="414" height="86" class="box-bad"/>
+  <text x="715" y="376" text-anchor="middle" class="formula-bad">V_sense = I_phase × (R_shunt + R_trace + R_solder)</text>
+  <text x="715" y="400" text-anchor="middle" class="lbl-sm" fill="#991b1b">• 寄生电阻直接串联进 10 mΩ 采样环路，增益虚高 20%~30%</text>
+  <text x="715" y="421" text-anchor="middle" class="lbl-sm" fill="#991b1b">• 铜箔温漂约 3900 ppm/°C，发热后测量误差继续漂移</text>
+</svg>
