@@ -36,13 +36,15 @@ const {
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
 const hasBannerLink = !!siteConfig.banner.credit.url;
-const bannerVideoSrc = siteConfig.banner.enable && siteConfig.banner.videoSrc
-	? url(siteConfig.banner.videoSrc)
-	: undefined;
+const bannerVideoSrc =
+	siteConfig.banner.enable && siteConfig.banner.videoSrc
+		? url(siteConfig.banner.videoSrc)
+		: undefined;
 const bannerPosition = `var(--wallpaper-position, ${siteConfig.banner.position ?? "center"})`;
-const wallpaperPoster = bannerVideoSrc && siteConfig.banner.src.startsWith("/")
-	? `url(${JSON.stringify(url(siteConfig.banner.src))})`
-	: "none";
+const wallpaperPoster =
+	bannerVideoSrc && siteConfig.banner.src.startsWith("/")
+		? `url(${JSON.stringify(url(siteConfig.banner.src))})`
+		: "none";
 
 const mainPanelTop = siteConfig.banner.enable
 	? `max(${bannerVideoSrc ? "8.5rem" : "0px"}, ${BANNER_HEIGHT}vh - ${MAIN_PANEL_OVERLAPS_BANNER_HEIGHT}rem)`

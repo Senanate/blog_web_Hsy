@@ -49,7 +49,8 @@ if (!banner || typeof banner !== "string" || banner.trim() === "") {
 banner = siteConfig.banner.src;
 
 const enableBanner = siteConfig.banner.enable;
-const hasWallpaperHero = isHomePage && enableBanner && !!siteConfig.banner.videoSrc;
+const hasWallpaperHero =
+	isHomePage && enableBanner && !!siteConfig.banner.videoSrc;
 
 let pageTitle: string;
 if (title) {
